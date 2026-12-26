@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -51,7 +50,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -171,25 +171,12 @@ fun CounterScreen() {
         mutableStateListOf(Player(PLAYER_COLORS[0], "Spieler 1"), Player(PLAYER_COLORS[1], "Spieler 2"))
     }
     val winners = remember { WinnerStore.load(context) }
-    val listState = rememberLazyListState()
     var focusPlayerIdx by remember { mutableStateOf<Int?>(null) }
-    suspend fun ensureCardVisible(idx: Int) {
-        val info = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == idx } ?: return
-        val extra = (info.offset + info.size) - listState.layoutInfo.viewportEndOffset
-        if (extra > 0) {
-            listState.scrollToItem(
-                listState.firstVisibleItemIndex,
-                listState.firstVisibleItemScrollOffset + extra
-            )
-        }
-    }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val panelFocusRequester = remember { FocusRequester() }
     LaunchedEffect(focusPlayerIdx) {
-        val idx = focusPlayerIdx ?: return@LaunchedEffect
-        listState.animateScrollToItem(idx)
-        delay(250)
-        ensureCardVisible(idx)
-        delay(350)
-        ensureCardVisible(idx)
+        if (focusPlayerIdx != null) panelFocusRequester.requestFocus()
     }
 
     var nameEditIdx by remember { mutableStateOf<Int?>(null) }
@@ -248,7 +235,6 @@ fun CounterScreen() {
 
             // Spielerkarten
             LazyColumn(
-                state = listState,
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -258,9 +244,59 @@ fun CounterScreen() {
                         player = p,
                         onNameClick = { nameEditIdx = idx },
                         onEntryClick = { eIdx -> entryEdit = Pair(idx, eIdx) },
-                        onFocused = { focusPlayerIdx = idx }
+                        onOpenInput = { focusPlayerIdx = idx }
                     )
                 }
+            }
+
+            // Eingabe-Panel: direkt ueber der Fusszeile/Tastatur, kein toter Raum
+            players.getOrNull(focusPlayerIdx ?: -1)?.let { fp ->
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xE6FFFCF5)),
+                    shape = RoundedCornerShape(16.dp),
+                    border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF444444)),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp)
+                ) {
+                    Column(Modifier.padding(12.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Surface(color = fp.color, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(12.dp)) {}
+                            Spacer(Modifier.width(8.dp))
+                            Text(fp.name + " · Punkte eingeben", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BROWN)
+                        }
+                        OutlinedTextField(
+                            value = fp.input,
+                            onValueChange = { s -> fp.input = s.filter { c -> c.isDigit() }.take(4) },
+                            placeholder = { Text("Punkte eingeben…", fontSize = 14.sp) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).focusRequester(panelFocusRequester)
+                        )
+                        Row(
+                            Modifier.fillMaxWidth().padding(top = 6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            val mults = listOf(1 to GREEN, 2 to ORANGE, 3 to BLUE)
+                            for ((mult, col) in mults) {
+                                Button(
+                                    onClick = {
+                                        val v = fp.input.toIntOrNull()
+                                        if (v != null && v > 0) {
+                                            fp.add(v, mult)
+                                            keyboard?.hide()
+                                            focusManager.clearFocus()
+                                            focusPlayerIdx = null
+                                        }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = col),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("×" + mult + " zählen", fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                                }
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
             }
 
             // Fusszeile: Status, Spieler hinzufuegen, Siegerliste
@@ -404,9 +440,7 @@ fun CounterScreen() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PlayerCard(idx: Int, player: Player, onNameClick: () -> Unit, onEntryClick: (Int) -> Unit, onFocused: (Int) -> Unit) {
-    val keyboard = LocalSoftwareKeyboardController.current
-    val focusManager = LocalFocusManager.current
+fun PlayerCard(idx: Int, player: Player, onNameClick: () -> Unit, onEntryClick: (Int) -> Unit, onOpenInput: () -> Unit) {
     LaunchedEffect(player.lastAdd) {
         if (player.lastAdd != null) {
             delay(2000)
@@ -482,39 +516,12 @@ fun PlayerCard(idx: Int, player: Player, onNameClick: () -> Unit, onEntryClick: 
                 }
             }
 
-            // Punkte-Eingabefeld
-            OutlinedTextField(
-                value = player.input,
-                onValueChange = { s -> player.input = s.filter { c -> c.isDigit() }.take(4) },
-                placeholder = { Text("Punkte eingeben…", fontSize = 14.sp) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).onFocusChanged { f -> if (f.hasFocus) onFocused(idx) }
-            )
-
-            // x1 / x2 / x3
-            Row(
-                Modifier.fillMaxWidth().padding(top = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                val mults = listOf(1 to GREEN, 2 to ORANGE, 3 to BLUE)
-                for ((mult, col) in mults) {
-                    Button(
-                        onClick = {
-                            val v = player.input.toIntOrNull()
-                            if (v != null && v > 0) {
-                                player.add(v, mult)
-                                keyboard?.hide()
-                                focusManager.clearFocus()
-                            }
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = col),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("×" + mult + " zählen", fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    }
-                }
-            }
+            // Punkte eintragen: oeffnet das Eingabe-Panel ueber der Tastatur
+            OutlinedButton(
+                onClick = onOpenInput,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = BROWN),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            ) { Text("Punkte eintragen", fontSize = 14.sp) }
         }
     }
 }
