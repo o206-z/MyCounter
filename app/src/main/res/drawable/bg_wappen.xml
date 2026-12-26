@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stilisierte Wappen-Placehalter-Vektorgrafik (Vereinfachung des Nutzerwappens).
+     Kann durch die echte Wappen-Grafik ersetzt werden: PNG als
+     res/drawable-nodpi/wappen.png ablegen und in MainActivity R.drawable.bg_wappen
+     durch R.drawable.wappen ersetzen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="400dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+    <!-- Blauer Wappengrund -->
+    <path
+        android:fillColor="#2E4A8F"
+        android:pathData="M200,20 L360,60 L340,240 C330,320 270,370 200,385 C130,370 70,320 60,240 L40,60 Z" />
+    <!-- Gelbe Fleur-de-lis (stilisiert), links/rechts/oben -->
+    <path android:fillColor="#E8C33C" android:pathData="M120,120 C110,95 115,75 120,60 C125,75 130,95 120,120 Z M120,120 C105,115 95,125 100,140 C112,138 118,130 120,120 Z M120,120 C135,115 145,125 140,140 C128,138 122,130 120,120 Z" />
+    <path android:fillColor="#E8C33C" android:pathData="M280,120 C270,95 275,75 280,60 C285,75 290,95 280,120 Z M280,120 C265,115 255,125 260,140 C272,138 278,130 280,120 Z M280,120 C295,115 305,125 300,140 C288,138 282,130 280,120 Z" />
+    <path android:fillColor="#E8C33C" android:pathData="M200,80 C190,55 195,35 200,20 C205,35 210,55 200,80 Z M200,80 C185,75 175,85 180,100 C192,98 198,90 200,80 Z M200,80 C215,75 225,85 220,100 C208,98 202,90 200,80 Z" />
+    <!-- Silbernes Schloss mit zwei Tuermen -->
+    <path android:fillColor="#D8D8DC" android:pathData="M130,300 L130,210 L135,210 L135,180 L160,180 L160,210 L175,210 L175,150 L225,150 L225,210 L240,210 L240,180 L265,180 L265,210 L270,210 L270,300 Z" />
+    <!-- Rotes Schild mit weissem Lamm (stilisiert) -->
+    <path android:fillColor="#B03A2E" android:pathData="M170,265 C170,240 200,232 200,232 C200,232 230,240 230,265 C230,285 200,292 200,292 C200,292 170,285 170,265 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M195,270 a8,6 0 1,0 14,0 a8,6 0 1,0 -14,0 Z M202,258 a4,4 0 1,0 6,0 a4,4 0 1,0 -6,0 Z" />
+</vector>
