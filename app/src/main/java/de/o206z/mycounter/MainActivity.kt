@@ -5,7 +5,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.gesture.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -174,7 +173,12 @@ fun CounterScreen() {
     suspend fun ensureCardVisible(idx: Int) {
         val info = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == idx } ?: return
         val extra = (info.offset + info.size) - listState.layoutInfo.viewportEndOffset
-        if (extra > 0) listState.animateScrollBy(extra.toFloat())
+        if (extra > 0) {
+            listState.scrollToItem(
+                listState.firstVisibleItemIndex,
+                listState.firstVisibleItemScrollOffset + extra
+            )
+        }
     }
     LaunchedEffect(focusPlayerIdx) {
         val idx = focusPlayerIdx ?: return@LaunchedEffect
