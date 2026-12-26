@@ -182,7 +182,7 @@ fun CounterScreen() {
         Image(
             painter = painterResource(R.drawable.bg_wappen),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(0.9f).alpha(0.18f),
+            modifier = Modifier.fillMaxSize(0.9f).alpha(0.18f).align(Alignment.Center),
             contentScale = ContentScale.Crop
         )
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -197,18 +197,18 @@ fun CounterScreen() {
                     Icon(
                         painter = painterResource(R.drawable.ic_meeple),
                         contentDescription = null,
-                        tint = CREAM,
+                        tint = BROWN,
                         modifier = Modifier.size(30.dp)
                     )
                     Spacer(Modifier.width(10.dp))
                     Column {
-                        Text("My Counter", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                        Text("Carcassonne · Spielstand", color = Color(0xCCF3EAD8), fontSize = 11.sp)
+                        Text("My Counter", color = Color(0xFF1D1B18), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("Carcassonne · Spielstand", color = Color(0x993A2C18), fontSize = 11.sp)
                     }
                 }
                 OutlinedButton(
                     onClick = { newGameDialog = true },
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = CREAM)
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF1D1B18))
                 ) { Text("Neu") }
             }
 
