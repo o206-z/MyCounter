@@ -17,13 +17,12 @@ Spielstand-Tracker fuer das Brettspiel **Carcassonne**. Android-App (Kotlin + Je
 - `app/src/main/res/drawable/ic_launcher_foreground.xml` – Meeple-App-Icon
 - `app/src/main/res/drawable/ic_meeple.xml` – Meeple in der Kopfzeile
 
-## Eigenes Wappen einbinden
-Die echte Wappen-Grafik (`grafik.png`) als `app/src/main/res/drawable-nodpi/wappen.png` ablegen
-und in `MainActivity.kt` die Zeile
-`painterResource(R.drawable.bg_wappen)`
-durch
-`painterResource(R.drawable.wappen)`
-ersetzen.
+## Wappen
+Das echte Wappen liegt base64-kodiert als Text-Ressource unter
+`app/src/main/res/raw/wappen_base64.txt` und wird in `MainActivity.kt` zur Laufzeit dekodiert
+(Base64 -> BitmapFactory). Zum Austausch einfach eine neue PNG base64-kodieren
+(z. B. `base64 -w0 wappen.png > wappen_base64.txt`) und die Datei ersetzen.
+Die stilisierte Vektor-Platzhaltergrafik liegt weiterhin in `res/drawable/bg_wappen.xml`.
 
 ## Bauen
 Projekt in Android Studio (Koala oder neuer) oeffnen; Gradle-Wrapper wird bei Bedarf automatisch erzeugt

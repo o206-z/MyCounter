@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -178,9 +179,15 @@ fun CounterScreen() {
     }
 
     Box(Modifier.fillMaxSize()) {
-        // Wappen im Hintergrund, dezent
+        // Wappen im Hintergrund, dezent (Base64-Ressource, zur Laufzeit dekodiert)
+        val wappenBitmap = remember {
+            val text = context.resources.openRawResource(R.raw.wappen_base64)
+                .bufferedReader().use { it.readText() }.trim()
+            val bytes = android.util.Base64.decode(text, android.util.Base64.DEFAULT)
+            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        }
         Image(
-            painter = painterResource(R.drawable.bg_wappen),
+            bitmap = wappenBitmap.asImageBitmap(),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(0.8f).alpha(0.18f).align(Alignment.Center),
             contentScale = ContentScale.Crop
