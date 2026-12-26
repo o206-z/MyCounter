@@ -182,7 +182,7 @@ fun CounterScreen() {
         Image(
             painter = painterResource(R.drawable.bg_wappen),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(0.9f).alpha(0.18f).align(Alignment.Center),
+            modifier = Modifier.fillMaxSize(0.8f).alpha(0.18f).align(Alignment.Center),
             contentScale = ContentScale.Crop
         )
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
