@@ -53,6 +53,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -368,6 +370,8 @@ fun CounterScreen() {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PlayerCard(player: Player, onNameClick: () -> Unit, onEntryClick: (Int) -> Unit) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(player.lastAdd) {
         if (player.lastAdd != null) {
             delay(2000)
@@ -463,7 +467,11 @@ fun PlayerCard(player: Player, onNameClick: () -> Unit, onEntryClick: (Int) -> U
                     Button(
                         onClick = {
                             val v = player.input.toIntOrNull()
-                            if (v != null && v > 0) player.add(v, mult)
+                            if (v != null && v > 0) {
+                                player.add(v, mult)
+                                keyboard?.hide()
+                                focusManager.clearFocus()
+                            }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = col),
                         modifier = Modifier.weight(1f)
