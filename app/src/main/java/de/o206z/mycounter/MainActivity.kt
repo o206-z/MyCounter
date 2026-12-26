@@ -370,6 +370,7 @@ fun PlayerCard(player: Player, onNameClick: () -> Unit, onEntryClick: (Int) -> U
     Card(
         colors = CardDefaults.cardColors(containerColor = CARD_BG),
         shape = RoundedCornerShape(16.dp),
+        border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF444444)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(12.dp)) {
