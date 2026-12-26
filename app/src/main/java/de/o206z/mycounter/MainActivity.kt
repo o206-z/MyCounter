@@ -210,7 +210,7 @@ fun CounterScreen() {
                     Spacer(Modifier.width(10.dp))
                     Column {
                         Text("My Counter", color = Color(0xFF1D1B18), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                        Text("Carcassonne · Spielstand", color = Color(0x993A2C18), fontSize = 11.sp)
+                        Text("Carcassonne · Spielstand", color = Color(0xFFB03A2E), fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     }
                 }
                 OutlinedButton(
