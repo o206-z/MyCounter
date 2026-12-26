@@ -182,7 +182,7 @@ fun CounterScreen() {
         Image(
             painter = painterResource(R.drawable.bg_wappen),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize().alpha(0.18f),
+            modifier = Modifier.fillMaxSize(0.9f).alpha(0.18f),
             contentScale = ContentScale.Crop
         )
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -237,10 +237,17 @@ fun CounterScreen() {
                         "Zwischenstand · " + players.size + " Spieler",
                         color = BROWN, fontSize = 12.sp
                     )
-                    if (players.size < 4) {
-                        TextButton(onClick = {
-                            players.add(Player(PLAYER_COLORS[players.size], "Spieler " + (players.size + 1)))
-                        }) { Text("+ Spieler (max. 4)", color = BROWN_LIGHT, fontSize = 12.sp) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (players.size > 2) {
+                            TextButton(onClick = { players.removeAt(players.size - 1) }) {
+                                Text("− Spieler", color = BROWN_LIGHT, fontSize = 12.sp)
+                            }
+                        }
+                        if (players.size < 4) {
+                            TextButton(onClick = {
+                                players.add(Player(PLAYER_COLORS[players.size], "Spieler " + (players.size + 1)))
+                            }) { Text("+ Spieler (max. 4)", color = BROWN_LIGHT, fontSize = 12.sp) }
+                        }
                     }
                 }
                 if (winners.isNotEmpty()) {
