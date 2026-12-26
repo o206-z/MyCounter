@@ -190,7 +190,7 @@ fun CounterScreen() {
             bitmap = wappenBitmap.asImageBitmap(),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(0.6f).alpha(0.32f).align(Alignment.Center),
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Fit
         )
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
 
