@@ -168,7 +168,7 @@ class MainActivity : ComponentActivity() {
 fun CounterScreen() {
     val context = LocalContext.current
     val players = remember {
-        mutableStateListOf(Player(PLAYER_COLORS[0], "Spieler 1"), Player(PLAYER_COLORS[1], "Spieler 2"))
+        mutableStateListOf(Player(PLAYER_COLORS[0], "Bärbel"), Player(PLAYER_COLORS[1], "Thorsten"))
     }
     val winners = remember { WinnerStore.load(context) }
     var focusPlayerIdx by remember { mutableStateOf<Int?>(null) }
@@ -478,7 +478,7 @@ fun PlayerCard(idx: Int, player: Player, onNameClick: () -> Unit, onEntryClick: 
             ) {
                 Text(
                     player.score.toString(),
-                    fontSize = 44.sp,
+                    fontSize = 88.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color(0xFF3A2C18)
                 )
