@@ -261,7 +261,7 @@ fun CounterScreen() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Surface(color = fp.color, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(12.dp)) {}
                             Spacer(Modifier.width(8.dp))
-                            Text(fp.name + " · Punkte eingeben", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = BROWN)
+                            Text(fp.name + " · Punkte eingeben", fontWeight = FontWeight.Bold, fontSize = 28.sp, color = BROWN)
                         }
                         OutlinedTextField(
                             value = fp.input,
@@ -464,7 +464,7 @@ fun PlayerCard(idx: Int, player: Player, onNameClick: () -> Unit, onEntryClick: 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(color = player.color, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(16.dp)) {}
                         Spacer(Modifier.width(8.dp))
-                        Text(player.name + " ✎", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = BROWN)
+                        Text(player.name + " ✎", fontWeight = FontWeight.Bold, fontSize = 30.sp, color = BROWN)
                     }
                 }
                 Text(player.log.size.toString() + " Eingaben", fontSize = 11.sp, color = Color(0x993A2C18))
