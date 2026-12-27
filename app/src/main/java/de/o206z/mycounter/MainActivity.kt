@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -258,10 +259,19 @@ fun CounterScreen() {
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp)
                 ) {
                     Column(Modifier.padding(12.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                             Surface(color = fp.color, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(12.dp)) {}
                             Spacer(Modifier.width(8.dp))
-                            Text(fp.name + " · Punkte eingeben", fontWeight = FontWeight.Bold, fontSize = 28.sp, color = BROWN)
+                            Text(fp.name + " · Punkte eingeben", fontWeight = FontWeight.Bold, fontSize = 25.sp, color = BROWN, modifier = Modifier.weight(1f))
+                            // Grosses X zum Schliessen oben rechts
+                            Text("✕", fontSize = 32.sp, color = BROWN,
+                                modifier = Modifier.clickable {
+                                    keyboard?.hide()
+                                    focusManager.clearFocus()
+                                    fp.input = ""
+                                    focusPlayerIdx = null
+                                }.padding(8.dp)
+                            )
                         }
                         OutlinedTextField(
                             value = fp.input,
